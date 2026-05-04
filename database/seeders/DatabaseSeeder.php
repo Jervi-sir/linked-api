@@ -1,0 +1,22 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     */
+    public function run(): void
+    {
+        $this->call([
+            LookupSeeder::class,
+            PatientSeeder::class,
+            DoctorSeeder::class,
+            CenterSeeder::class,
+            BookingSeeder::class,
+        ]);
+    }
+}
