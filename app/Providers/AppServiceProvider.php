@@ -2,15 +2,16 @@
 
 namespace App\Providers;
 
-use Carbon\CarbonImmutable;
 use App\Models\Center;
 use App\Models\Doctor;
 use App\Models\User;
+use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
-use Illuminate\Database\Eloquent\Relations\Relation;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -35,6 +36,8 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureDefaults(): void
     {
+        URL::forceScheme('https');
+
         Relation::enforceMorphMap([
             'user' => User::class,
             'doctor' => Doctor::class,
